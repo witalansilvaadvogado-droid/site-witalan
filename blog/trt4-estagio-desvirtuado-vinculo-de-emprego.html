@@ -613,6 +613,27 @@ const MSG = "Olá, li o blog e gostaria de agendar uma consulta.";
 // Para publicar um novo, copie um bloco, coloque no topo da lista e altere os campos.
 const POSTS = [
   {
+    slug: "tst-sdi2-pensao-mensal-acidente-trabalho-limitada-data-morte-prova-nova", tipo: "Notícia", area: "Trabalhista", cat: "Pensão por incapacidade", data: "2026-12-19", min: 3,
+    titulo: "Pensão por perda da capacidade de trabalho termina com a morte do trabalhador, decide TST",
+    resumo: "A SDI-2 do TST limitou a pensão de um vigilante à data do seu falecimento, ocorrido antes da sentença e só descoberto pela empresa depois do fim do processo.",
+    fonte: { nome: "Migalhas", url: "https://www.migalhas.com.br/quentes/470743/tst-empresa-que-desconhecia-morte-de-empregado-consegue-limitar-pensao" },
+    corpo: `
+<p>A Subseção II Especializada em Dissídios Individuais (SDI-2) do Tribunal Superior do Trabalho decidiu, por unanimidade, que a <b>pensão mensal</b> paga por perda da capacidade de trabalho deve terminar na <b>data da morte</b> do trabalhador. A relatora foi a ministra Morgana de Almeida.</p>
+<h2>O caso</h2>
+<p>Um vigilante trabalhou cerca de 15 anos em uma empresa de transporte de valores em Barueri (SP), inclusive como chefe de equipe de carro-forte. Ele foi aposentado por invalidez pelo INSS por depressão causada por estresse pós-traumático ligado ao trabalho. A Justiça do Trabalho condenou a empresa a restabelecer o plano de saúde e a pagar pensão mensal até ele completar 65 anos.</p>
+<p>O trabalhador, porém, morreu em 7 de junho de 2019, antes da sentença. A empresa só soube da morte em maio de 2022, poucos dias depois de o processo terminar definitivamente, quando foi intimada a restabelecer o plano de saúde. A própria família reconheceu que a empresa só tomou conhecimento nessa época.</p>
+<h2>O que decidiu o TST</h2>
+<ul>
+<li><b>Prova nova:</b> a empresa entrou com ação rescisória, e a certidão de óbito foi aceita como prova nova, porque já existia antes do fim do processo, mas não pôde ser usada a tempo.</li>
+<li><b>Fim da pensão:</b> como a pensão foi pedida por causa da perda permanente da capacidade de trabalho, a morte encerra o pagamento.</li>
+<li><b>Resultado:</b> a condenação por lucros cessantes foi limitada a 7 de junho de 2019.</li>
+</ul>
+<p>Antes, o TRT da 2ª Região havia entendido que a morte não impedia a indenização por danos materiais, porque o direito à reparação passa aos herdeiros. Esse ponto foi alterado pelo TST.</p>
+<div class="lei"><b>CPC, art. 966, VII, e Súmula 402 do TST</b>Permitem desfazer uma decisão definitiva com base em prova nova que existia antes, mas não pôde ser usada no processo.</div>
+<h2>O que isso significa para você</h2>
+<p>Em processos que envolvem pensão ou indenização, é importante informar ao processo fatos relevantes, como o falecimento da parte, assim que acontecem. Familiares de trabalhadores que faleceram durante uma ação devem buscar orientação sobre como seguir com o processo. Cada caso precisa ser analisado individualmente.</p>`
+  },
+  {
     slug: "tst-sdi1-dispensa-em-massa-950-empregados-dano-moral-coletivo-2-2-milhoes", tipo: "Notícia", area: "Trabalhista", cat: "Dispensa em massa", data: "2026-12-18", min: 3,
     titulo: "950 demitidos de uma vez, sem verbas rescisórias: TST restabelece condenação de R$ 2,2 milhões por dano moral coletivo",
     resumo: "Por 7 votos a 5, a SDI-1 do TST entendeu que a forma como a dispensa em massa foi feita gerou dano coletivo, mesmo com o pagamento posterior das verbas.",
@@ -2044,6 +2065,8 @@ function rota() {
 // e cole aqui o endereço dele, por exemplo "https://formspree.io/f/abcdwxyz".
 // Enquanto estiver vazio, o envio abre a conversa no WhatsApp com os dados preenchidos.
 const FORM_ENDPOINT = "";
+// Token do Cloudflare Web Analytics (estatística de acessos sem cookies). Vazio = desligado.
+const CF_BEACON_TOKEN = "";
 
 const form = $("form-contato");
 const tel = $("f-tel");
@@ -2264,6 +2287,15 @@ $("ck-essenciais").onclick = () => escolher("essenciais");
 document.querySelectorAll("[data-abrir-aviso]").forEach(b => b.onclick = () => mostrarAviso(true));
 const atual = lerConsent();
 if (!atual) mostrarAviso(true); else if (atual.escolha === "todos") carregarMedicao();
+
+// ---------- Estatística de acessos (Cloudflare Web Analytics, sem cookies) ----------
+if (CF_BEACON_TOKEN && window.SITE_ESTATICO && /(^|\.)witalansilva\.adv\.br$/.test(location.hostname)) {
+  const cf = document.createElement("script");
+  cf.defer = true;
+  cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  cf.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_BEACON_TOKEN }));
+  document.head.appendChild(cf);
+}
 
 renderFiltros();
 renderHoje();
